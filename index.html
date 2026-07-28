@@ -68,44 +68,121 @@
 </div>
 
         <div id="aiResponseText" class="p-4 bg-gray-50 rounded-xl text-gray-700 italic border min-h-[50px]">আসসালামু আলাইকুম দাদুভাই/দাদীমা। আজ আপনার শরীর কেমন আছে?</div>
+<div class="w-full max-w-md mx-auto p-4 space-y-4">
+    
+    <!-- বাটনসমূহ: ক্লিক করলে নির্দিষ্ট সেকশন ওপেন হবে -->
+    <div id="navigationButtons" class="flex flex-col gap-3">
+        <button onclick="showView('health')" class="p-6 bg-white border-2 border-blue-100 rounded-2xl shadow-md text-lg font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300">
+            📊 ১. স্বাস্থ্য রিপোর্ট
+        </button>
+        <button onclick="showView('medicine')" class="p-6 bg-white border-2 border-blue-100 rounded-2xl shadow-md text-lg font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300">
+            💊 ২. ঔষধ তালিকা
+        </button>
+        <button onclick="showView('sos')" class="p-6 bg-white border-2 border-blue-100 rounded-2xl shadow-md text-lg font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300">
+            🚨 ৩. জরুরি সেবা
+        </button>
+    </div>
 
-        <div>
-            <div class="flex justify-between items-center mb-3">
-                <h2 class="font-bold text-lg">📊 আজকের স্বাস্থ্য রিপোর্ট</h2>
-                <button onclick="openEditHealth()" class="text-blue-600 text-sm font-bold underline">✏️ এডিট</button>
+    <!-- কন্টেন্ট সেকশনসমূহ: শুরুতে সব হিডেন থাকবে -->
+    <div id="contentSections" class="mt-6">
+        
+        <!-- স্বাস্থ্য রিপোর্ট পেজ -->
+        <div id="view-health" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-100 animate-in fade-in duration-300">
+            <button onclick="goBack()" class="mb-4 text-blue-600 font-bold hover:underline">← ফিরে যান</button>
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold text-xl flex items-center gap-2">📊 আজকের স্বাস্থ্য রিপোর্ট</h2>
+                <button class="text-sm text-blue-500 font-bold underline">✏️ এডিট</button>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-                <div class="bg-red-50 p-3 rounded-xl text-center"><p class="text-[10px] text-red-600 font-bold">PULSE</p><p id="valPulse" class="font-bold text-lg text-red-900">৭২</p></div>
-                <div class="bg-green-50 p-3 rounded-xl text-center"><p class="text-[10px] text-green-600 font-bold">BP</p><p id="valBP" class="font-bold text-lg text-green-900">১২০/৮০</p></div>
-                <div class="bg-purple-50 p-3 rounded-xl text-center"><p class="text-[10px] text-purple-600 font-bold">SUGAR</p><p id="valSugar" class="font-bold text-lg text-purple-900">৫.৫</p></div>
-            </div>
-        </div>
-
-        <div>
-            <div class="flex justify-between items-center mb-3">
-                <h2 class="font-bold text-lg">💊 ওষুধের রিমাইন্ডার চার্ট</h2>
-                <button onclick="openEditMedicine()" class="text-blue-600 text-sm font-bold underline">✏️ এডিট</button>
-            </div>
-            <table class="w-full text-sm text-left">
-                <thead class="text-gray-400"><tr><th>ওষুধের নাম</th><th>সময়</th><th>খাওয়ার নিয়ম</th></tr></thead>
-                <tbody id="medicineTableBody"></tbody>
-            </table>
-        </div>
-
-        <div>
-            <h2 class="font-bold text-lg mb-3">🏥 জরুরি হাসপাতাল ও অ্যাম্বুলেন্স ডিরেক্টরি</h2>
-            <div class="space-y-3">
-                <div class="p-3 border rounded-xl flex justify-between items-center">
-                    <div><p class="font-bold">স্কয়ার হাসপাতাল</p><p class="text-xs text-gray-400">পান্থপথ, ঢাকা</p></div>
-                    <button class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">📞 কল করুন</button>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-red-50 p-4 rounded-2xl text-center">
+                    <p class="text-[10px] font-black text-red-400 uppercase tracking-widest">PULSE</p>
+                    <p class="font-bold text-2xl mt-1 text-red-900">৭২</p>
                 </div>
-                <div class="p-3 border rounded-xl flex justify-between items-center">
-                    <div><p class="font-bold">সরকারি জরুরি অ্যাম্বুলেন্স</p><p class="text-xs text-gray-400">২৪ ঘণ্টা সার্ভিস</p></div>
-                    <button class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">📞 ৯৯৯ কল</button>
+                <div class="bg-green-50 p-4 rounded-2xl text-center">
+                    <p class="text-[10px] font-black text-green-400 uppercase tracking-widest">BP</p>
+                    <p class="font-bold text-2xl mt-1 text-green-900">১২০/৮০</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-2xl text-center">
+                    <p class="text-[10px] font-black text-purple-400 uppercase tracking-widest">SUGAR</p>
+                    <p class="font-bold text-2xl mt-1 text-purple-900">১৫.৩</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ঔষধ তালিকা -->
+        <div id="view-medicine" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+            <button onclick="goBack()" class="mb-4 text-blue-600 font-bold hover:underline">← ফিরে যান</button>
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold text-xl flex items-center gap-2">💊 ঔষধের তালিকা</h2>
+                <button class="text-sm text-blue-500 font-bold underline">✎ এডিট</button>
+            </div>
+            
+            <!-- ঔষধের চার্ট -->
+            <div class="bg-gray-50 p-4 rounded-2xl">
+                <div class="flex justify-between text-xs font-black text-gray-400 uppercase tracking-wider mb-3 px-2">
+                    <span>ঔষধের নাম</span>
+                    <span>সময়</span>
+                    <span>খাওয়ার নিয়ম</span>
+                </div>
+                <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm border border-gray-100">
+                    <span class="font-bold text-gray-800 w-1/3">Seclo 20mg</span>
+                    <span class="text-sm text-gray-600 w-1/3 text-center">08:00 AM</span>
+                    <span class="text-sm text-gray-600 w-1/3 text-right">খাওয়ার আগে</span>
+                    <button class="ml-4 bg-blue-50 p-2 rounded-full text-blue-600">🔔</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- জরুরি সেবা -->
+        <div id="view-sos" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+            <button onclick="goBack()" class="mb-4 text-blue-600 font-bold hover:underline">← ফিরে যান</button>
+            <h2 class="font-bold text-xl mb-6 flex items-center gap-2">🏥 জরুরি হাসপাতাল ও অ্যাম্বুলেন্স ডিরেক্টরি</h2>
+            
+            <div class="space-y-4">
+                <!-- স্কয়ার হাসপাতাল -->
+                <div class="p-4 border border-gray-200 rounded-2xl flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-gray-800">স্কয়ার হাসপাতাল</h3>
+                        <p class="text-xs text-gray-500">পান্থপথ, ঢাকা</p>
+                    </div>
+                    <a href="tel:01713377335" class="bg-green-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-md flex items-center gap-1">
+                        📞 কল করুন
+                    </a>
+                </div>
+
+                <!-- সরকারি জরুরি অ্যাম্বুলেন্স -->
+                <div class="p-4 border border-gray-200 rounded-2xl flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-gray-800">সরকারি জরুরি অ্যাম্বুলেন্স</h3>
+                        <p class="text-xs text-gray-500">২৪ ঘণ্টা সার্ভিস</p>
+                    </div>
+                    <a href="tel:999" class="bg-green-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-md flex items-center gap-1">
+                        📞 ৯৯৯ কল
+                    </a>
                 </div>
             </div>
         </div>
     </div>
+</div>
+
+
+<script>
+function showView(viewId) {
+    // মেনু বাটনগুলো লুকিয়ে ফেলবে
+    document.getElementById('navigationButtons').classList.add('hidden');
+    // সব কন্টেন্ট সেকশন লুকিয়ে ফেলবে
+    document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+    // কাঙ্ক্ষিত সেকশনটি দেখাবে
+    document.getElementById('view-' + viewId).classList.remove('hidden');
+}
+
+function goBack() {
+    // সব কন্টেন্ট সেকশন লুকিয়ে ফেলবে
+    document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+    // আবার মেনু বাটনগুলো ফিরিয়ে আনবে
+    document.getElementById('navigationButtons').classList.remove('hidden');
+}
+</script>
 
     <div id="editHealthModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
         <div class="bg-white w-full max-w-sm rounded-2xl p-6">
