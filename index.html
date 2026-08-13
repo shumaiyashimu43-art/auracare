@@ -10,212 +10,340 @@
         body { font-family: 'Hind Siliguri', sans-serif; background-color: #eef2ff; }
         .sos-pulse { animation: sos-pulse 1.5s infinite; }
         @keyframes sos-pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+        .dark-mode { background-color: #1a202c !important; color: white !important; }
+        .dark-mode .bg-white { background-color: #2d3748 !important; color: white !important; }
+        .dark-mode .text-blue-900 { color: #63b3ed !important; }
+        .dark-mode .text-gray-500 { color: #a0aec0 !important; }
+        .dark-mode .border { border-color: #4a5568 !important; }
     </style>
 </head>
 <body class="min-h-screen p-4 flex justify-center items-center">
 
-    <div id="loginSection" class="hidden w-full max-w-sm bg-white rounded-3xl shadow-lg p-8 space-y-6">
+    <div id="loginSection" class="w-full max-w-sm bg-white rounded-3xl shadow-lg p-8 space-y-6">
         <h1 class="text-center font-bold text-2xl text-blue-900">AuraCare AI 👵✨</h1>
         <p class="text-center text-sm text-gray-500">দাদুভাই/দাদীমার প্রোফাইল সেটআপ করুন ও অ্যাপটি ব্যবহার শুরু করুন</p>
         <div class="space-y-4">
-            <input type="text" id="userName" placeholder="আপনার নাম (যেমন: সুমাইয়া)" class="w-full p-3 border rounded-xl">
-            <input type="text" id="grandpaName" placeholder="দাদুভাই/দাদীমার পূর্ণ নাম" class="w-full p-3 border rounded-xl">
-            <input type="number" id="grandpaAge" placeholder="দাদুভাই/দাদীমার বয়স" class="w-full p-3 border rounded-xl">
-            <input type="text" id="healthIssue" placeholder="প্রধান শারীরিক সমস্যা" class="w-full p-3 border rounded-xl">
+            <input type="text" id="userName" placeholder="আপনার নাম (যেমন: সুমাইয়া)" class="w-full p-3 border rounded-xl outline-none focus:border-blue-500">
+            <input type="text" id="grandpaName" placeholder="দাদুভাই/দাদীমার পূর্ণ নাম" class="w-full p-3 border rounded-xl outline-none focus:border-blue-500">
+            <input type="number" id="grandpaAge" placeholder="দাদুভাই/দাদীমার বয়স" class="w-full p-3 border rounded-xl outline-none focus:border-blue-500">
+            <input type="text" id="healthIssue" placeholder="প্রধান শারীরিক সমস্যা" class="w-full p-3 border rounded-xl outline-none focus:border-blue-500">
         </div>
-        <button onclick="saveProfile()" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold">🚀 প্রোফাইল তৈরি করুন</button>
+        <button onclick="saveProfile()" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold shadow-md hover:bg-emerald-700 transition">🚀 প্রোফাইল তৈরি করুন</button>
     </div>
     
-<div class="flex gap-2">
     <div id="dashboardSection" class="hidden w-full max-w-md bg-white rounded-3xl shadow-lg p-6 space-y-6">
         <div class="flex justify-between items-center">
             <div>
                 <h1 class="font-bold text-2xl text-blue-900">AuraCare AI 👵✨</h1>
                 <p class="text-xs text-gray-500" id="userDisplay"></p>
             </div>
-            
-                <button onclick="toggleDarkMode()" class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-xs font-bold">🌙 মোড</button>
-            <button onclick="logout()" class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs font-bold">🔴 লগআউট</button>
+            <div class="flex items-center gap-2">
+                <button id="darkModeToggle" onclick="toggleDarkMode()" class="bg-gray-800 text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
+                    🌙 <span id="modeText">মোড</span>
+                </button>
+                <button onclick="logout()" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-full text-xs font-bold hover:bg-red-100 transition">🔴 লগআউট</button>
+            </div>
         </div>
- <div id="dashboardSection" class="w-full max-w-md bg-white rounded-3xl shadow-lg p-6 space-y-6">
-        <h2 class="font-bold text-lg mb-3">📞 জরুরি কন্টাক্টস</h2>
-        <div class="grid grid-cols-2 gap-3">
-            <a href="tel:+8801XXXXXXXXX" class="p-3 border rounded-xl bg-blue-50 text-center hover:bg-blue-100 transition">
-                <p class="text-xs text-gray-500">ছেলে</p>
-                <p class="font-bold text-blue-900">কল করুন</p>
-            </a>
-            <a href="tel:+8801XXXXXXXXX" class="p-3 border rounded-xl bg-pink-50 text-center hover:bg-pink-100 transition">
-                <p class="text-xs text-gray-500">মেয়ে</p>
-                <p class="font-bold text-pink-900">কল করুন</p>
-            </a>
-            <a href="tel:+8801XXXXXXXXX" class="p-3 border rounded-xl bg-green-50 text-center hover:bg-green-100 transition">
-                <p class="text-xs text-gray-500">Caregiver</p>
-                <p class="font-bold text-green-900">কল করুন</p>
-            </a>
-            <a href="tel:+8801XXXXXXXXX" class="p-3 border rounded-xl bg-purple-50 text-center hover:bg-purple-100 transition">
-                <p class="text-xs text-gray-500">ডাক্তার</p>
-                <p class="font-bold text-purple-900">কল করুন</p>
-            </a>
+
+        <!-- নোটিফিকেশন পারমিশন বাটন -->
+        <div id="notificationBanner" class="bg-amber-50 border border-amber-200 p-3 rounded-xl flex justify-between items-center">
+            <p class="text-xs text-amber-800">অটোমেটিক অ্যালার্ম রিমাইন্ডার পেতে নোটিফিকেশন অন করুন</p>
+            <button onclick="requestNotificationPermission()" class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow hover:bg-amber-700 transition">চালু করুন</button>
         </div>
+
+        <!-- জরুরি কন্টাক্টস -->
+        <div>
+            <h2 class="font-bold text-sm mb-3 text-gray-700">📞 জরুরি কন্টাক্টস</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <a href="tel:+8801712627702" class="p-3 border rounded-xl bg-blue-50 text-center hover:bg-blue-100 transition">
+                    <p class="text-xs text-gray-500">ছেলে</p>
+                    <p class="font-bold text-blue-900 text-sm">কল করুন</p>
+                </a>
+                <a href="tel:+8801635540405" class="p-3 border rounded-xl bg-pink-50 text-center hover:bg-pink-100 transition">
+                    <p class="text-xs text-gray-500">মেয়ে</p>
+                    <p class="font-bold text-pink-900 text-sm">কল করুন</p>
+                </a>
+                <a href="tel:+8801635540403" class="p-3 border rounded-xl bg-green-50 text-center hover:bg-green-100 transition">
+                    <p class="text-xs text-gray-500">Caregiver</p>
+                    <p class="font-bold text-green-900 text-sm">কল করুন</p>
+                </a>
+                <a href="tel:+8801728358415" class="p-3 border rounded-xl bg-purple-50 text-center hover:bg-purple-100 transition">
+                    <p class="text-xs text-gray-500">ডাক্তার</p>
+                    <p class="font-bold text-purple-900 text-sm">কল করুন</p>
+                </a>
+            </div>
+        </div>
+
         <div class="flex flex-col items-center py-2 space-y-4">
-    <!-- এখানে নতুন বাটনটি বসান -->
-    <button onclick="listenForStory()" class="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-full font-bold shadow-lg">
-        🎤 কথা বলুন
-    </button>
-    
-    <button onclick="triggerSOS()" class="w-28 h-28 bg-red-500 text-white rounded-full font-bold text-lg sos-pulse shadow-xl">QUICK SOS</button>
-    <p class="text-sm text-gray-600 font-medium">স্ট্যাটাস: সক্রিয়</p>
-</div>
+            <button onclick="listenForStory()" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-bold shadow-lg transition">
+                🎤 কথা বলুন
+            </button>
+            <button onclick="triggerSOS()" class="w-28 h-28 bg-red-500 text-white rounded-full font-bold text-lg sos-pulse shadow-xl flex items-center justify-center cursor-pointer hover:bg-red-600 transition">QUICK SOS</button>
+            <p class="text-xs text-gray-500 font-medium">স্ট্যাটাস: সক্রিয় 🟢 (অ্যালার্ম সিস্টেম সচল)</p>
+        </div>
 
-        <div id="aiResponseText" class="p-4 bg-gray-50 rounded-xl text-gray-700 italic border min-h-[50px]">আসসালামু আলাইকুম দাদুভাই/দাদীমা। আজ আপনার শরীর কেমন আছে?</div>
-<div class="w-full max-w-md mx-auto p-4 space-y-4">
-    
-    <!-- বাটনসমূহ: ক্লিক করলে নির্দিষ্ট সেকশন ওপেন হবে -->
-    <div id="navigationButtons" class="flex flex-col gap-3">
-        <button onclick="showView('health')" class="p-6 bg-white border-2 border-blue-100 rounded-2xl shadow-md text-lg font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300">
-            📊 ১. স্বাস্থ্য রিপোর্ট
-        </button>
-        <button onclick="showView('medicine')" class="p-6 bg-white border-2 border-blue-100 rounded-2xl shadow-md text-lg font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300">
-            💊 ২. ঔষধ তালিকা
-        </button>
-        <button onclick="showView('sos')" class="p-6 bg-white border-2 border-blue-100 rounded-2xl shadow-md text-lg font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300">
-            🚨 ৩. জরুরি সেবা
-        </button>
+        <div id="aiResponseText" class="p-4 bg-gray-50 rounded-xl text-gray-700 italic border min-h-[50px] text-sm">আসসালামু আলাইকুম দাদুভাই/দাদীমা। আজ আপনার শরীর কেমন আছে?</div>
+
+        <!-- নেভিগেশন বাটনসমূহ -->
+        <div id="navigationButtons" class="flex flex-col gap-3">
+            <button onclick="showView('health')" class="p-4 bg-white border-2 border-blue-100 rounded-2xl shadow-sm text-base font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300 flex justify-between items-center">
+                <span>📊 ১. স্বাস্থ্য রিপোর্ট</span>
+                <span>→</span>
+            </button>
+            <button onclick="showView('medicine')" class="p-4 bg-white border-2 border-blue-100 rounded-2xl shadow-sm text-base font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300 flex justify-between items-center">
+                <span>💊 ২. ঔষধ তালিকা ও রিমাইন্ডার</span>
+                <span>→</span>
+            </button>
+            <button onclick="showView('doctor')" class="p-4 bg-white border-2 border-blue-200 bg-blue-50/50 rounded-2xl shadow-sm text-base font-bold text-blue-900 active:bg-blue-100 transition-all hover:border-blue-400 flex justify-between items-center">
+                <span>🩺 ৩. ডাক্তার প্রেসক্রিপশন পোর্টাল</span>
+                <span>→</span>
+            </button>
+            <button onclick="showView('sos')" class="p-4 bg-white border-2 border-blue-100 rounded-2xl shadow-sm text-base font-bold text-blue-900 active:bg-blue-50 transition-all hover:border-blue-300 flex justify-between items-center">
+                <span>🚨 ৪. জরুরি সেবা ও হাসপাতাল</span>
+                <span>→</span>
+            </button>
+        </div>
+
+        <!-- কন্টেন্ট সেকশনসমূহ -->
+        <div id="contentSections">
+            
+            <!-- স্বাস্থ্য রিপোর্ট পেজ -->
+            <div id="view-health" class="hidden bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                <button onclick="goBack()" class="text-blue-600 font-bold hover:underline text-sm">← ফিরে যান</button>
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-lg flex items-center gap-2">📊 আজকের স্বাস্থ্য রিপোর্ট</h2>
+                    <button onclick="openEditHealth()" class="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg text-xs font-bold hover:bg-blue-100 transition">✏️ এডিট</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                    <div class="bg-red-50 p-3 rounded-xl border border-red-100">
+                        <p class="text-[10px] font-black text-red-400 uppercase tracking-widest">PULSE</p>
+                        <p id="valPulse" class="font-bold text-xl mt-1 text-red-900">৭২</p>
+                    </div>
+                    <div class="bg-green-50 p-3 rounded-xl border border-green-100">
+                        <p class="text-[10px] font-black text-green-400 uppercase tracking-widest">BP</p>
+                        <p id="valBP" class="font-bold text-xl mt-1 text-green-900">১২০/৮০</p>
+                    </div>
+                    <div class="bg-purple-50 p-3 rounded-xl border border-purple-100">
+                        <p class="text-[10px] font-black text-purple-400 uppercase tracking-widest">SUGAR</p>
+                        <p id="valSugar" class="font-bold text-xl mt-1 text-purple-900">৫.৫</p>
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
+                        <p class="text-[10px] font-black text-amber-500 uppercase tracking-widest">TEMP (°F)</p>
+                        <p id="valTemp" class="font-bold text-xl mt-1 text-amber-900">৯৮.৬</p>
+                    </div>
+                    <div class="bg-teal-50 p-3 rounded-xl border border-teal-100 col-span-2">
+                        <p class="text-[10px] font-black text-teal-500 uppercase tracking-widest">WEIGHT (KG)</p>
+                        <p id="valWeight" class="font-bold text-xl mt-1 text-teal-900">৬৫ কেজি</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ঔষধ তালিকা পেজ -->
+            <div id="view-medicine" class="hidden bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                <button onclick="goBack()" class="text-blue-600 font-bold hover:underline text-sm">← ফিরে যান</button>
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-lg flex items-center gap-2">💊 ঔষধের তালিকা</h2>
+                    <button onclick="openEditMedicine()" class="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg text-xs font-bold hover:bg-blue-100 transition">✏️ এডিট ও যোগ করুন</button>
+                </div>
+                
+                <div class="bg-gray-50 p-3 rounded-2xl border">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="text-gray-400 border-b">
+                                    <th class="py-2">নাম</th>
+                                    <th>সময়</th>
+                                    <th>নিয়ম</th>
+                                    <th class="text-right">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medicineTableBody">
+                                <!-- ডাইনামিকালি লোড হবে -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ডাক্তার প্রেসক্রিপশন পোর্টাল পেজ -->
+            <div id="view-doctor" class="hidden bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                <button onclick="goBack()" class="text-blue-600 font-bold hover:underline text-sm">← ফিরে যান</button>
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-base flex items-center gap-2 text-blue-900">🩺 ডক্টর প্রেসক্রিপশন ও পরামর্শ</h2>
+                    <button onclick="openDoctorModal()" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-emerald-700 transition shadow">➕ নতুন প্রেসক্রিপশন লিখুন</button>
+                </div>
+                
+                <p class="text-xs text-gray-500">ডাক্তার কর্তৃক প্রদত্ত সর্বশেষ প্রেসক্রিপশন ও নির্দেশনা:</p>
+                
+                <div id="doctorPrescriptionsContainer" class="space-y-3">
+                    <!-- ডাইনামিক প্রেসক্রিপশন লিস্ট এখানে দেখাবে -->
+                </div>
+            </div>
+
+            <!-- জরুরি সেবা পেজ -->
+            <div id="view-sos" class="hidden bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                <button onclick="goBack()" class="text-blue-600 font-bold hover:underline text-sm">← ফিরে যান</button>
+                <h2 class="font-bold text-base flex items-center gap-2">🏥 জরুরি হাসপাতাল ও অ্যাম্বুলেন্স</h2>
+                
+                <div class="space-y-3">
+                    <div class="p-3 border border-gray-200 rounded-xl flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-sm">স্কয়ার হাসপাতাল</h3>
+                            <p class="text-[11px] text-gray-500">পান্থপথ, ঢাকা</p>
+                        </div>
+                        <a href="tel:01713377335" class="bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow flex items-center gap-1 hover:bg-green-700 transition">
+                            📞 কল
+                        </a>
+                    </div>
+
+                    <div class="p-3 border border-gray-200 rounded-xl flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-sm">সরকারি জরুরি অ্যাম্বুলেন্স</h3>
+                            <p class="text-[11px] text-gray-500">২৪ ঘণ্টা সার্ভিস</p>
+                        </div>
+                        <a href="tel:999" class="bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow flex items-center gap-1 hover:bg-green-700 transition">
+                            📞 ৯৯৯ কল
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
 
-    <!-- কন্টেন্ট সেকশনসমূহ: শুরুতে সব হিডেন থাকবে -->
-    <div id="contentSections" class="mt-6">
-        
-        <!-- স্বাস্থ্য রিপোর্ট পেজ -->
-        <div id="view-health" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-100 animate-in fade-in duration-300">
-            <button onclick="goBack()" class="mb-4 text-blue-600 font-bold hover:underline">← ফিরে যান</button>
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="font-bold text-xl flex items-center gap-2">📊 আজকের স্বাস্থ্য রিপোর্ট</h2>
-                <button class="text-sm text-blue-500 font-bold underline">✏️ এডিট</button>
-            </div>
-            <div class="grid grid-cols-3 gap-3">
-                <div class="bg-red-50 p-4 rounded-2xl text-center">
-                    <p class="text-[10px] font-black text-red-400 uppercase tracking-widest">PULSE</p>
-                    <p class="font-bold text-2xl mt-1 text-red-900">৭২</p>
-                </div>
-                <div class="bg-green-50 p-4 rounded-2xl text-center">
-                    <p class="text-[10px] font-black text-green-400 uppercase tracking-widest">BP</p>
-                    <p class="font-bold text-2xl mt-1 text-green-900">১২০/৮০</p>
-                </div>
-                <div class="bg-purple-50 p-4 rounded-2xl text-center">
-                    <p class="text-[10px] font-black text-purple-400 uppercase tracking-widest">SUGAR</p>
-                    <p class="font-bold text-2xl mt-1 text-purple-900">১৫.৩</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ঔষধ তালিকা -->
-        <div id="view-medicine" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
-            <button onclick="goBack()" class="mb-4 text-blue-600 font-bold hover:underline">← ফিরে যান</button>
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="font-bold text-xl flex items-center gap-2">💊 ঔষধের তালিকা</h2>
-                <button class="text-sm text-blue-500 font-bold underline">✎ এডিট</button>
-            </div>
-            
-            <!-- ঔষধের চার্ট -->
-            <div class="bg-gray-50 p-4 rounded-2xl">
-                <div class="flex justify-between text-xs font-black text-gray-400 uppercase tracking-wider mb-3 px-2">
-                    <span>ঔষধের নাম</span>
-                    <span>সময়</span>
-                    <span>খাওয়ার নিয়ম</span>
-                </div>
-                <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm border border-gray-100">
-                    <span class="font-bold text-gray-800 w-1/3">Seclo 20mg</span>
-                    <span class="text-sm text-gray-600 w-1/3 text-center">08:00 AM</span>
-                    <span class="text-sm text-gray-600 w-1/3 text-right">খাওয়ার আগে</span>
-                    <button class="ml-4 bg-blue-50 p-2 rounded-full text-blue-600">🔔</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- জরুরি সেবা -->
-        <div id="view-sos" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
-            <button onclick="goBack()" class="mb-4 text-blue-600 font-bold hover:underline">← ফিরে যান</button>
-            <h2 class="font-bold text-xl mb-6 flex items-center gap-2">🏥 জরুরি হাসপাতাল ও অ্যাম্বুলেন্স ডিরেক্টরি</h2>
-            
-            <div class="space-y-4">
-                <!-- স্কয়ার হাসপাতাল -->
-                <div class="p-4 border border-gray-200 rounded-2xl flex justify-between items-center">
-                    <div>
-                        <h3 class="font-bold text-gray-800">স্কয়ার হাসপাতাল</h3>
-                        <p class="text-xs text-gray-500">পান্থপথ, ঢাকা</p>
-                    </div>
-                    <a href="tel:01713377335" class="bg-green-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-md flex items-center gap-1">
-                        📞 কল করুন
-                    </a>
-                </div>
-
-                <!-- সরকারি জরুরি অ্যাম্বুলেন্স -->
-                <div class="p-4 border border-gray-200 rounded-2xl flex justify-between items-center">
-                    <div>
-                        <h3 class="font-bold text-gray-800">সরকারি জরুরি অ্যাম্বুলেন্স</h3>
-                        <p class="text-xs text-gray-500">২৪ ঘণ্টা সার্ভিস</p>
-                    </div>
-                    <a href="tel:999" class="bg-green-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-md flex items-center gap-1">
-                        📞 ৯৯৯ কল
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<script>
-function showView(viewId) {
-    // মেনু বাটনগুলো লুকিয়ে ফেলবে
-    document.getElementById('navigationButtons').classList.add('hidden');
-    // সব কন্টেন্ট সেকশন লুকিয়ে ফেলবে
-    document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
-    // কাঙ্ক্ষিত সেকশনটি দেখাবে
-    document.getElementById('view-' + viewId).classList.remove('hidden');
-}
-
-function goBack() {
-    // সব কন্টেন্ট সেকশন লুকিয়ে ফেলবে
-    document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
-    // আবার মেনু বাটনগুলো ফিরিয়ে আনবে
-    document.getElementById('navigationButtons').classList.remove('hidden');
-}
-</script>
-
+    <!-- স্বাস্থ্য রিপোর্ট এডিট মডাল -->
     <div id="editHealthModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-        <div class="bg-white w-full max-w-sm rounded-2xl p-6">
-            <h2 class="font-bold text-lg mb-4">📊 স্বাস্থ্য রিপোর্ট আপডেট</h2>
-            <div class="space-y-3">
-                <input type="text" id="editPulse" placeholder="Pulse (bpm)" class="w-full p-2 border rounded">
-                <input type="text" id="editBP" placeholder="Blood Pressure (mmHg)" class="w-full p-2 border rounded">
-                <input type="text" id="editSugar" placeholder="Sugar (mmol/L)" class="w-full p-2 border rounded">
+        <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl space-y-4">
+            <h2 class="font-bold text-lg text-blue-900">📊 স্বাস্থ্য রিপোর্ট আপডেট করুন</h2>
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Pulse (bpm):</label>
+                    <input type="text" id="editPulse" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Blood Pressure (mmHg):</label>
+                    <input type="text" id="editBP" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Sugar (mmol/L):</label>
+                    <input type="text" id="editSugar" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Temperature (°F):</label>
+                    <input type="text" id="editTemp" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Weight (Kg):</label>
+                    <input type="text" id="editWeight" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500">
+                </div>
             </div>
-            <button onclick="saveHealth()" class="w-full bg-blue-600 text-white py-3 rounded-xl mt-4 font-bold">সেভ করুন</button>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeEditHealth()" class="w-1/2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-bold text-sm">বাতিল</button>
+                <button onclick="saveHealth()" class="w-1/2 bg-blue-600 text-white py-2.5 rounded-xl font-bold text-sm shadow hover:bg-blue-700 transition">সেভ করুন</button>
+            </div>
         </div>
     </div>
 
-    <div id="editMedicineModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto">
-        <div class="bg-white w-full max-w-sm rounded-2xl p-6">
-            <h2 class="font-bold text-lg mb-4">💊 ওষুধ আপডেট করুন</h2>
-            <div id="medicineInputs" class="space-y-3"></div>
-            <button onclick="addMedicineField()" class="w-full mt-4 text-blue-600 font-bold border-2 border-dashed border-blue-200 py-2 rounded-xl">➕ নতুন ওষুধ যোগ করুন</button>
-            <button onclick="saveMedicines()" class="w-full bg-blue-600 text-white py-3 rounded-xl mt-4 font-bold">সেভ করুন</button>
+    <!-- ঔষধ এডিট ও নতুন যুক্ত করার মডাল -->
+    <div id="editMedicineModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h2 class="font-bold text-lg text-blue-900">💊 ঔষধ তালিকা ও সময় ম্যানেজ করুন</h2>
+                <button onclick="addMedicineField()" class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-lg text-xs font-bold border border-emerald-200">+ নতুন যোগ করুন</button>
+            </div>
+            
+            <div id="medicineInputsContainer" class="space-y-3">
+                <!-- ডাইনামিক ইনপুট ফিল্ড -->
+            </div>
+
+            <div class="flex gap-2 pt-3 border-t">
+                <button onclick="closeEditMedicine()" class="w-1/2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-bold text-sm">বাতিল</button>
+                <button onclick="saveMedicines()" class="w-1/2 bg-blue-600 text-white py-2.5 rounded-xl font-bold text-sm shadow hover:bg-blue-700 transition">সব সেভ করুন</button>
+            </div>
         </div>
     </div>
-    
+
+    <!-- ডাক্তার প্রেসক্রিপশন যোগ করার মডাল -->
+    <div id="doctorModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h2 class="font-bold text-lg text-blue-900">🩺 প্রেসক্রিপশন ও নোট যোগ করুন</h2>
+                <button onclick="closeDoctorModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg">✕</button>
+            </div>
+            
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ডাক্তারের নাম:</label>
+                    <input type="text" id="docName" placeholder="যেমন: ডা. মো. রহমান" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500 font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">তারিখ:</label>
+                    <input type="text" id="docDate" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ঔষধের বিবরণ ও মাত্রা:</label>
+                    <textarea id="docMedicines" rows="3" placeholder="যেমন: Napa 500mg - ১টি করে দিনে ৩ বার (খাওয়ার পরে)" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500 text-xs"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ডাক্তারের বিশেষ পরামর্শ ও নির্দেশনা:</label>
+                    <textarea id="docAdvice" rows="2" placeholder="যেমন: প্রতিদিন সকালে ৩০ মিনিট হাঁটবেন, লবণ কম খাবেন।" class="w-full p-2.5 border rounded-xl outline-none focus:border-blue-500 text-xs"></textarea>
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-3 border-t">
+                <button onclick="closeDoctorModal()" class="w-1/2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-bold text-sm">বাতিল</button>
+                <button onclick="saveDoctorPrescription()" class="w-1/2 bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-sm shadow hover:bg-emerald-700 transition">প্রেসক্রিপশন সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast message notification element -->
-    <div id="toast" class="hidden fixed bottom-5 left-5 right-5 bg-gray-900 text-white p-4 rounded-xl shadow-lg text-center z-[100]"></div>
+    <div id="toast" class="hidden fixed bottom-5 left-5 right-5 bg-slate-900 text-white p-3 rounded-xl shadow-xl text-center z-[100] text-sm font-medium"></div>
 
     <script>
         const TELEGRAM_BOT_TOKEN = "8849541863:AAGdgsRTcTZ-aO633EBEjB60IDjsU2xtVnY"; 
         const TELEGRAM_CHAT_ID = "8644571705";
-        const GEMINI_API_KEY = "AQ.Ab8RN6KAC0sAmJWGzO8oIntr5nGJLMe52QbBnCl0C0F2ng-Nvw";
 
         let userProfile = JSON.parse(localStorage.getItem('userProfile'));
-        let medicines = JSON.parse(localStorage.getItem('medicines')) || [{ name: 'Seclo 20mg', time: '08:00 AM', rule: 'খাওয়ার আগে' }];
-        let healthData = JSON.parse(localStorage.getItem('healthData')) || { pulse: '৭২', bp: '১২০/৮০', sugar: '৫.৫' };
+        let medicines = JSON.parse(localStorage.getItem('medicines')) || [
+            { name: 'Seclo 20mg', time: '08:00 AM', rule: 'খাওয়ার আগে' }
+        ];
+        let healthData = JSON.parse(localStorage.getItem('healthData')) || { pulse: '৭২', bp: '১২০/৮০', sugar: '৫.৫', temp: '৯৮.৬', weight: '৬৫ কেজি' };
+        let prescriptions = JSON.parse(localStorage.getItem('prescriptions')) || [
+            { doctor: 'ডা. আহমেদ শরিফ', date: '১২ জুন, ২০২৬', medicines: 'Seclo 20mg - সকালে ১টি\nEcosprin 75mg - দুপুরে ১টি', advice: 'নিয়মিত প্রেসার মাপবেন এবং চর্বিযুক্ত খাবার এড়িয়ে চলুন।' }
+        ];
+
+        // Service Worker রেজিস্ট্রেশন এবং নোটিফিকেশন পারমিশন
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then((registration) => {
+                console.log('Service Worker Registered');
+            }).catch((err) => {
+                console.log('Service Worker registration failed: ', err);
+            });
+        }
+
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then((permission) => {
+                    if (permission === 'granted') {
+                        showToast("✅ অ্যালার্ম নোটিফিকেশন সফলভাবে চালু হয়েছে!");
+                        document.getElementById('notificationBanner').classList.add('hidden');
+                    } else {
+                        showToast("❌ নোটিফিকেশন পারমিশন দেওয়া হয়নি।");
+                    }
+                });
+            }
+        }
+
+        function triggerAlarmNotification(medName, rule) {
+            if (Notification.permission === 'granted' && navigator.serviceWorker.controller) {
+                navigator.serviceWorker.controller.postMessage({
+                    type: 'MEDICINE_REMINDER',
+                    title: `⏰ ওষুধ খাওয়ার সময় হয়েছে: ${medName}`,
+                    body: `নিয়ম: ${rule}। দাদুভাই, সময়মতো ওষুধ খেয়ে নিন।`
+                });
+            }
+        }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -228,7 +356,10 @@ function goBack() {
             if (userProfile) {
                 document.getElementById('loginSection').classList.add('hidden');
                 document.getElementById('dashboardSection').classList.remove('hidden');
-                document.getElementById('userDisplay').innerText = `Fazilot nesa এর হেলথ অ্যাসিস্ট্যান্ট (সেটআপ করেছেন: ${userProfile.userName})`;
+                document.getElementById('userDisplay', `Fazilot nesa এর হেলথ অ্যাসিস্ট্যান্ট (সেটআপ: ${userProfile.userName})`);
+                if (Notification.permission === 'granted') {
+                    document.getElementById('notificationBanner').classList.add('hidden');
+                }
                 renderAll();
             } else {
                 document.getElementById('loginSection').classList.remove('hidden');
@@ -238,91 +369,219 @@ function goBack() {
 
         function renderAll() {
             renderMedicineTable();
+            renderPrescriptions();
             document.getElementById('valPulse').innerText = healthData.pulse;
             document.getElementById('valBP').innerText = healthData.bp;
             document.getElementById('valSugar').innerText = healthData.sugar;
+            document.getElementById('valTemp').innerText = healthData.temp || '৯৮.৬';
+            document.getElementById('valWeight').innerText = healthData.weight || '৬৫ কেজি';
         }
 
         function saveProfile() {
-            const userName = document.getElementById('userName').value;
-            if(!userName) return;
-            userProfile = { userName };
+            const userName = document.getElementById('userName').value.trim();
+            const grandpaName = document.getElementById('grandpaName').value.trim();
+            if(!userName) {
+                showToast("দয়া করে আপনার নাম লিখুন।");
+                return;
+            }
+            userProfile = { userName, grandpaName };
             localStorage.setItem('userProfile', JSON.stringify(userProfile));
             checkLoginStatus();
+            showToast("প্রোফাইল সফলভাবে তৈরি হয়েছে!");
         }
 
-        function logout() { localStorage.clear(); window.location.reload(); }
+        function logout() { 
+            localStorage.clear(); 
+            window.location.reload(); 
+        }
 
+        // স্বাস্থ্য রিপোর্ট এডিট হ্যান্ডলার
         function openEditHealth() {
             document.getElementById('editPulse').value = healthData.pulse;
             document.getElementById('editBP').value = healthData.bp;
             document.getElementById('editSugar').value = healthData.sugar;
+            document.getElementById('editTemp').value = healthData.temp || '৯৮.৬';
+            document.getElementById('editWeight').value = healthData.weight || '৬৫ কেজি';
             document.getElementById('editHealthModal').classList.remove('hidden');
+        }
+
+        function closeEditHealth() {
+            document.getElementById('editHealthModal').classList.add('hidden');
         }
 
         function saveHealth() {
             healthData = {
-                pulse: document.getElementById('editPulse').value,
-                bp: document.getElementById('editBP').value,
-                sugar: document.getElementById('editSugar').value
+                pulse: document.getElementById('editPulse').value.trim() || '৭২',
+                bp: document.getElementById('editBP').value.trim() || '১২০/৮০',
+                sugar: document.getElementById('editSugar').value.trim() || '৫.৫',
+                temp: document.getElementById('editTemp').value.trim() || '৯৮.৬',
+                weight: document.getElementById('editWeight').value.trim() || '৬৫ কেজি'
             };
             localStorage.setItem('healthData', JSON.stringify(healthData));
             renderAll();
-            document.getElementById('editHealthModal').classList.add('hidden');
+            closeEditHealth();
+            showToast("📊 স্বাস্থ্য রিপোর্ট সফলভাবে আপডেট করা হয়েছে!");
         }
 
+        // ঔষধ টেবিল ও মডাল হ্যান্ডলার
         function renderMedicineTable() {
             const tbody = document.getElementById('medicineTableBody');
-            tbody.innerHTML = medicines.map(med => `
+            if(medicines.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-gray-400">কোনো ঔষধ যোগ করা হয়নি</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = medicines.map((med, index) => `
                 <tr class="border-b">
-                    <td class="py-2 font-bold">${med.name}</td>
-                    <td>${med.time}</td>
-                    <td>${med.rule}</td>
+                    <td class="py-2.5 font-bold text-gray-800">${med.name}</td>
+                    <td class="text-gray-600">${med.time}</td>
+                    <td class="text-gray-600">${med.rule}</td>
+                    <td class="text-right">
+                        <button onclick="playReminderVoice('${med.name}', '${med.rule}')" class="text-xs bg-blue-100 hover:bg-blue-200 text-blue-700 px-2.5 py-1 rounded-lg font-bold">🔔 শুনুন</button>
+                    </td>
                 </tr>
             `).join('');
         }
 
         function openEditMedicine() {
-            const container = document.getElementById('medicineInputs');
+            const container = document.getElementById('medicineInputsContainer');
             container.innerHTML = medicines.map((med, index) => `
-                <div class="border p-3 rounded-lg space-y-2 relative">
-                    <button onclick="removeMedicine(${index})" class="absolute top-2 right-2 text-red-500 font-bold">X</button>
-                    <input type="text" value="${med.name}" onchange="updateMed(${index}, 'name', this.value)" class="w-full font-bold border-b" placeholder="ওষুধের নাম">
-                
-                        <input type="text" value="${med.time}" onchange="updateMed(${index}, 'time', this.value)" class="w-1/2 border-b" placeholder="সময়">
-                        <input type="text" value="${med.rule}" onchange="updateMed(${index}, 'rule', this.value)" class="w-1/2 border-b" placeholder="নিয়ম">
+                <div class="bg-gray-50 p-3 rounded-xl border space-y-2 relative">
+                    <button onclick="removeMedicine(${index})" class="absolute top-2 right-2 text-red-500 hover:text-red-700 font-bold px-1.5 text-sm">✕</button>
+                    <div>
+                        <label class="text-[10px] font-bold text-gray-400 uppercase">ঔষধের নাম</label>
+                        <input type="text" id="medName_${index}" value="${med.name}" class="w-full p-2 border rounded-lg text-xs bg-white outline-none focus:border-blue-500 font-bold">
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="w-1/2">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase">সময় (যেমন: 08:00 AM)</label>
+                            <input type="text" id="medTime_${index}" value="${med.time}" class="w-full p-2 border rounded-lg text-xs bg-white outline-none focus:border-blue-500">
+                        </div>
+                        <div class="w-1/2">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase">নিয়ম</label>
+                            <input type="text" id="medRule_${index}" value="${med.rule}" class="w-full p-2 border rounded-lg text-xs bg-white outline-none focus:border-blue-500">
+                        </div>
                     </div>
                 </div>
             `).join('');
             document.getElementById('editMedicineModal').classList.remove('hidden');
         }
 
-        function addMedicineField() { medicines.push({ name: '', time: '', rule: '' }); openEditMedicine(); }
-        function removeMedicine(index) { medicines.splice(index, 1); openEditMedicine(); }
-        function updateMed(index, field, value) { medicines[index][field] = value; }
-        function saveMedicines() {
-            localStorage.setItem('medicines', JSON.stringify(medicines));
-            renderMedicineTable();
+        function closeEditMedicine() {
             document.getElementById('editMedicineModal').classList.add('hidden');
         }
 
-        // রিমাইন্ডার ফাংশন
-        function playReminderVoice(medName, rule) {
-            const msg = new SpeechSynthesisUtterance(`দাদুভাই, ওষুধ খাওয়ার সময় হয়েছে। ${medName}। নিয়ম হলো ${rule}`);
-            msg.lang = 'bn-BD';
-            window.speechSynthesis.speak(msg);
-            
-            if (navigator.serviceWorker.controller) {
-                navigator.serviceWorker.controller.postMessage({
-                    type: 'MEDICINE_REMINDER',
-                    title: '💊 রিমাইন্ডার',
-                    body: `${medName} খাওয়ার সময় হয়েছে। নিয়ম: ${rule}`
-                });
-            }
-            showToast(`💊 রিমাইন্ডার: ${medName}`);
+        function addMedicineField() {
+            collectInputMedicines();
+            medicines.push({ name: '', time: '09:00 AM', rule: 'খাওয়ার পরে' });
+            openEditMedicine();
         }
 
-        // প্রতি ১ মিনিট অন্তর চেক করার লুপ
+        function removeMedicine(index) {
+            collectInputMedicines();
+            medicines.splice(index, 1);
+            openEditMedicine();
+        }
+
+        function collectInputMedicines() {
+            medicines = medicines.map((med, index) => {
+                const nameEl = document.getElementById(`medName_${index}`);
+                const timeEl = document.getElementById(`medTime_${index}`);
+                const ruleEl = document.getElementById(`medRule_${index}`);
+                return {
+                    name: nameEl ? nameEl.value.trim() : med.name,
+                    time: timeEl ? timeEl.value.trim() : med.time,
+                    rule: ruleEl ? ruleEl.value.trim() : med.rule
+                };
+            });
+        }
+
+        function saveMedicines() {
+            collectInputMedicines();
+            localStorage.setItem('medicines', JSON.stringify(medicines));
+            renderMedicineTable();
+            closeEditMedicine();
+            showToast("💊 ঔষধের তালিকা সফলভাবে সেভ করা হয়েছে!");
+        }
+
+        // ডাক্তার প্রেসক্রিপশন হ্যান্ডলারসমূহ
+        function renderPrescriptions() {
+            const container = document.getElementById('doctorPrescriptionsContainer');
+            if(prescriptions.length === 0) {
+                container.innerHTML = `<div class="p-4 bg-gray-50 rounded-xl text-center text-gray-400 text-xs">কোনো প্রেসক্রিপশন যোগ করা হয়নি</div>`;
+                return;
+            }
+            container.innerHTML = prescriptions.map((p, index) => `
+                <div class="p-4 bg-blue-50/60 border border-blue-100 rounded-2xl space-y-2 relative">
+                    <button onclick="deletePrescription(${index})" class="absolute top-3 right-3 text-red-400 hover:text-red-600 text-xs font-bold">🗑️ মুছুন</button>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">ডাক্তারের প্রেসক্রিপশন</span>
+                        <span class="text-xs text-gray-500">${p.date}</span>
+                    </div>
+                    <h3 class="font-bold text-blue-900 text-sm">👨‍⚕️ ${p.doctor}</h3>
+                    <div class="bg-white p-2.5 rounded-xl border border-blue-100 text-xs space-y-1 text-gray-700">
+                        <p class="font-bold text-gray-800">💊 ঔষধসমূহ:</p>
+                        <p class="whitespace-pre-line">${p.medicines}</p>
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100 text-xs space-y-1 text-emerald-900">
+                        <p class="font-bold">💡 পরামর্শ:</p>
+                        <p>${p.advice}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openDoctorModal() {
+            const today = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('docDate').value = today;
+            document.getElementById('docName').value = '';
+            document.getElementById('docMedicines').value = '';
+            document.getElementById('docAdvice').value = '';
+            document.getElementById('doctorModal').classList.remove('hidden');
+        }
+
+        function closeDoctorModal() {
+            document.getElementById('doctorModal').classList.add('hidden');
+        }
+
+        function saveDoctorPrescription() {
+            const doctor = document.getElementById('docName').value.trim();
+            const date = document.getElementById('docDate').value.trim();
+            const meds = document.getElementById('docMedicines').value.trim();
+            const advice = document.getElementById('docAdvice').value.trim();
+
+            if(!doctor || !meds) {
+                showToast("দয়া করে ডাক্তারের নাম এবং ঔষধের বিবরণ লিখুন।");
+                return;
+            }
+
+            prescriptions.unshift({ doctor, date, medicines: meds, advice: advice || 'নিয়মিত ওষুধ সেবন করুন।' });
+            localStorage.setItem('prescriptions', JSON.stringify(prescriptions));
+            renderPrescriptions();
+            closeDoctorModal();
+            showToast("🩺 নতুন প্রেসক্রিপশন সফলভাবে যোগ করা হয়েছে!");
+        }
+
+        function deletePrescription(index) {
+            prescriptions.splice(index, 1);
+            localStorage.setItem('prescriptions', JSON.stringify(prescriptions));
+            renderPrescriptions();
+            showToast("প্রেসক্রিপশন মুছে ফেলা হয়েছে।");
+        }
+
+        // ভয়েস রিমাইন্ডার এবং স্পিচ ও অটোমেটিক অ্যালার্ম চেকার
+        function playReminderVoice(medName, rule) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const msg = new SpeechSynthesisUtterance(`দাদুভাই, ওষুধ খাওয়ার সময় হয়েছে। ${medName}। নিয়ম হলো ${rule}`);
+                msg.lang = 'bn-BD';
+                msg.rate = 0.9;
+                window.speechSynthesis.speak(msg);
+            }
+            triggerAlarmNotification(medName, rule);
+            showToast(`⏰ রিমাইন্ডার ও অ্যালার্ম: ${medName}`);
+        }
+
+        // প্রতি ১ মিনিট পরপর সময় মিলিয়ে অ্যালার্ম ট্রিগার করা
         setInterval(() => {
             const now = new Date();
             const currentTime = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
@@ -333,72 +592,7 @@ function goBack() {
             });
         }, 60000);
 
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg;
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 3000);
-        }
-
-        function checkLoginStatus() {
-            if (userProfile) {
-                document.getElementById('loginSection').classList.add('hidden');
-                document.getElementById('dashboardSection').classList.remove('hidden');
-                document.getElementById('userDisplay').innerText = `Fazilot nesa এর হেলথ অ্যাসিস্ট্যান্ট (সেটআপ করেছেন: ${userProfile.userName})`;
-                renderAll();
-            } else {
-                document.getElementById('loginSection').classList.remove('hidden');
-                document.getElementById('dashboardSection').classList.add('hidden');
-            }
-        }
-
-        function renderAll() {
-            renderMedicineTable();
-            document.getElementById('valPulse').innerText = healthData.pulse;
-            document.getElementById('valBP').innerText = healthData.bp;
-            document.getElementById('valSugar').innerText = healthData.sugar;
-        }
-
-        function saveProfile() {
-            const userName = document.getElementById('userName').value;
-            if(!userName) return;
-            userProfile = { userName };
-            localStorage.setItem('userProfile', JSON.stringify(userProfile));
-            checkLoginStatus();
-        }
-
-        function logout() { localStorage.clear(); window.location.reload(); }
-
-        function openEditHealth() {
-            document.getElementById('editPulse').value = healthData.pulse;
-            document.getElementById('editBP').value = healthData.bp;
-            document.getElementById('editSugar').value = healthData.sugar;
-            document.getElementById('editHealthModal').classList.remove('hidden');
-        }
-
-        function saveHealth() {
-            healthData = {
-                pulse: document.getElementById('editPulse').value,
-                bp: document.getElementById('editBP').value,
-                sugar: document.getElementById('editSugar').value
-            };
-            localStorage.setItem('healthData', JSON.stringify(healthData));
-            renderAll();
-            document.getElementById('editHealthModal').classList.add('hidden');
-        }
-
-        function renderMedicineTable() {
-            const tbody = document.getElementById('medicineTableBody');
-            tbody.innerHTML = medicines.map((med, index) => `
-                <tr class="border-b">
-                    <td class="py-2 font-bold">${med.name}</td>
-                    <td>${med.time}</td>
-                    <td>${med.rule}</td>
-                    <td><button onclick="playReminderVoice('${med.name}', '${med.rule}')" class="text-xs bg-blue-100 p-2 rounded-full">🔔</button></td>
-                </tr>
-            `).join('');
-        }
-
+        // এসওএস (SOS) অ্যালার্ট
         async function triggerSOS() {
             if (TELEGRAM_BOT_TOKEN === "YOUR_BOT_TOKEN_HERE" || TELEGRAM_CHAT_ID === "YOUR_CHAT_ID_HERE") {
                 showToast("টেলিগ্রাম সেটিংস চেক করুন");
@@ -411,7 +605,7 @@ function goBack() {
                 const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${encodeURIComponent(message)}`;
                 const response = await fetch(url);
                 if (response.ok) {
-                    showToast("জরুরি SOS মেসেজ পাঠানো হয়েছে!");
+                    showToast("🚨 জরুরি SOS মেসেজ পাঠানো হয়েছে!");
                 } else {
                     showToast("মেসেজ পাঠাতে সমস্যা হচ্ছে");
                 }
@@ -420,42 +614,80 @@ function goBack() {
             }
         }
 
+        let recognition = null;
+        if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'bn-BD';
+            
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                const aiResponse = document.getElementById('aiResponseText');
+
+                const stories = [
+                    "বাবাঃ জানিস, তোর পড়ালেখার পিছনে আমার কত খরচ হয়? ছেলেঃ হ্যা বাবা, জানি বলেই তো কম কম পড়ালেখা করে তোমার খরচ কমানোর চেষ্টা করি।",
+                    "শিক্ষক: আচ্ছা বলতো, ইংরেজিতে ‘I can't do this’ অর্থ কী? ছাত্র: স্যার, আমি এটা পারি না। শিক্ষক: বাহ! খুব সুন্দর, এতক্ষণে একটা কাজের কথা বলেছো।",
+                    "মা: কিরে, তুই আয়নার সামনে দাঁড়িয়ে চোখ বন্ধ করে আছিস কেন? ছেলে: মা, আমি দেখতে চাই আমি যখন ঘুমাই, তখন আমি কেমন দেখাই!"
+                ];
+
+                if (transcript.includes("গল্প")) {
+                    const randomStory = stories[Math.floor(Math.random() * stories.length)];
+                    aiResponse.innerText = randomStory;
+                    const speech = new SpeechSynthesisUtterance(randomStory);
+                    speech.lang = 'bn-BD';
+                    speech.rate = 0.9;
+                    window.speechSynthesis.speak(speech);
+                } else {
+                    aiResponse.innerText = `আপনি বলেছেন: "${transcript}"। দাদুভাই, স্পষ্টভাবে বলুন "গল্প বলো"।`;
+                }
+            };
+        }
+
+        function listenForStory() {
+            const aiResponse = document.getElementById('aiResponseText');
+            if (recognition) {
+                aiResponse.innerText = "দাদুভাই, আমি শুনছি... বলুন 'গল্প বলো'";
+                try {
+                    recognition.start();
+                } catch(e) {
+                    aiResponse.innerText = "মাইক্রোফোন চালু আছে, আবার চেষ্টা করুন।";
+                }
+            } else {
+                aiResponse.innerText = "আপনার ব্রাউজারে ভয়েস রিকগনিশন সমর্থন করে না।";
+            }
+        }
+
+        function toggleDarkMode() {
+            const body = document.body;
+            const modeText = document.getElementById('modeText');
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                modeText.innerText = 'লাইট';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                modeText.innerText = 'মোড';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        if(localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('modeText').innerText = 'লাইট';
+        }
+
+        function showView(viewId) {
+            document.getElementById('navigationButtons').classList.add('hidden');
+            document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById('view-' + viewId).classList.remove('hidden');
+        }
+
+        function goBack() {
+            document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById('navigationButtons').classList.remove('hidden');
+        }
+
         window.onload = checkLoginStatus;
-        // গল্পের লিস্ট
-const stories = [
-    "বাবাঃ জানিস, তোর পড়ালেখার পিছনে আমার কত খরচ হয়? ছেলেঃ হ্যা বাবা, জানি বলেই তো কম কম পড়ালেখা করে তোমার খরচ কমানোর চেষ্টা করি।",
-    "শিক্ষক: আচ্ছা বলতো, ইংরেজিতে ‘I can't do this’ অর্থ কী? ছাত্র: স্যার, আমি এটা পারি না। শিক্ষক: বাহ! খুব সুন্দর, এতক্ষণে একটা কাজের কথা বলেছো।",
-    "মা: কিরে, তুই আয়নার সামনে দাঁড়িয়ে চোখ বন্ধ করে আছিস কেন? ছেলে: মা, আমি দেখতে চাই আমি যখন ঘুমাই, তখন আমি কেমন দেখাই!",
-    "চোর: ওরে বাবা, আমি ভুল করে পুলিশের বাসায় চুরি করতে ঢুকেছি! এখন কী হবে? পুলিশ: কী আর হবে? আমি তো এখন ঘুমাচ্ছি, একটু পরে উঠে হ্যান্ডকাপ পরাচ্ছি!"
-];
-
-// ভয়েস রিকগনিশন সেটাপ
-const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-recognition.lang = 'bn-BD'; // বাংলা ভাষা
-
-function listenForStory() {
-    const aiResponse = document.getElementById('aiResponseText');
-    aiResponse.innerText = "দাদুভাই, আমি শুনছি... আপনি বলুন 'গল্প বলো'";
-    recognition.start();
-}
-
-// যখন কথা বলা শেষ হবে
-recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript.toLowerCase();
-    const aiResponse = document.getElementById('aiResponseText');
-
-    if (transcript.includes("গল্প")) {
-        const randomStory = stories[Math.floor(Math.random() * stories.length)];
-        aiResponse.innerText = randomStory;
-        
-        // গল্পটি পড়ে শোনানো
-        const speech = new SpeechSynthesisUtterance(randomStory);
-        speech.lang = 'bn-BD';
-        window.speechSynthesis.speak(speech);
-    } else {
-        aiResponse.innerText = "আমি বুঝতে পারিনি, দাদুভাই। একটু স্পষ্টভাবে বলুন 'গল্প বলো'";
-    }
-};
     </script>
 </body>
 </html>
